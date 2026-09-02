@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const { PORT, MONGODB_URI } = require('./config/env');
@@ -7,6 +7,7 @@ const authRoutes = require('./routes/authRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const contactRoutes = require('./routes/contactRoutes');
+const quizAttemptRoutes = require('./routes/quizAttemptRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -17,19 +18,40 @@ app.use('/api/auth', authRoutes);
 app.use('/api/chats', chatRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/quiz-attempts', quizAttemptRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API route not found.' }));
 
 const frontend = path.join(__dirname, '..', 'frontend');
-app.get(['/profile.html', '/Profile.Html', '/tutor.html', '/AI Tutor.html'], (_req, res) => res.redirect('/Dashboard.Html'));
-app.get('/login.html', (_req, res) => res.sendFile(path.join(frontend, 'Login.Html')));
-app.get('/register.html', (_req, res) => res.sendFile(path.join(frontend, 'Register.Html')));
-app.get('/contact.html', (_req, res) => res.sendFile(path.join(frontend, 'Contact.Html')));
-app.get(['/index.html', '/homepage.html', '/about.html', '/privacy.html', '/terms.html'], (_req, res) => res.sendFile(path.join(frontend, 'HomePage.Html')));
+
+const sendIndex = (_req, res) => res.sendFile(path.join(frontend, 'index.html'));
+const sendLogin = (_req, res) => res.sendFile(path.join(frontend, 'Login.Html'));
+const sendRegister = (_req, res) => res.sendFile(path.join(frontend, 'Register.Html'));
+const sendContact = (_req, res) => res.sendFile(path.join(frontend, 'Contact.Html'));
+const sendDashboard = (_req, res) => res.sendFile(path.join(frontend, 'Dashboard.Html'));
+
+app.get(['/profile.html', '/Profile.Html', '/tutor.html', '/AI Tutor.html', '/dashboard.html', '/Dashboard.html', '/Dashboard.Html'], (_req, res) => res.redirect('/Dashboard.Html'));
+app.get(['/login.html', '/Login.Html', '/login.htm'], sendLogin);
+app.get(['/register.html', '/Register.Html', '/register.htm'], sendRegister);
+app.get(['/contact.html', '/Contact.Html', '/contact.htm'], sendContact);
+app.get(['/', '/index.html', '/index.htm', '/HomePage.html', '/HomePage.Html', '/homepage.html', '/HOMEPage.html', '/about.html', '/privacy.html', '/terms.html'], sendIndex);
 app.get(['/subjects.html', '/quiz.html'], (_req, res) => res.redirect('/AI%20Tutar.Html'));
 app.use(express.static(frontend));
-app.get('/', (_req, res) => res.sendFile(path.join(frontend, 'HomePage.Html')));
 app.use(errorHandler);
 
-if (!MONGODB_URI) throw new Error('Missing MONGODB_URI in .env.');
-connectDatabase().then(() => app.listen(PORT, () => console.log(`Gyaan AI Tutor is running at http://localhost:${PORT}`)));
+const startServer = () => {
+  app.listen(PORT, () => console.log(`Gyaan AI Tutor is running at http://localhost:${PORT}`));
+};
+
+if (!MONGODB_URI) {
+  console.warn('MONGODB_URI not set. Starting app without database connection for static frontend access.');
+  startServer();
+} else {
+  connectDatabase()
+    .then(() => startServer())
+    .catch((error) => {
+      console.warn('MongoDB connection failed; starting app without DB for static frontend access.', error.message);
+      startServer();
+    });
+}
+
