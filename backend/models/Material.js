@@ -8,5 +8,6 @@ module.exports = mongoose.model('Material', new mongoose.Schema({
   fileName: { type: String, required: true },
   fileType: { type: String, required: true },
   fileSize: { type: Number, required: true },
+  fileData: { type: Buffer, required: true, select: false },
   uploadedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }
 }, { timestamps: true }));

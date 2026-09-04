@@ -65,7 +65,6 @@ app.get(['/upload-material', '/upload-material/'], sendUpload);
 app.get(['/', '/index.html', '/index.htm', '/HomePage.html', '/HomePage.Html', '/homepage.html', '/HOMEPage.html', '/about.html', '/privacy.html', '/terms.html'], sendIndex);
 app.get(['/subjects.html'], (_req, res) => res.redirect('/Study-Material.Html'));
 app.get(['/quiz.html'], sendQuiz);
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(frontend));
 app.use(errorHandler);
 
@@ -73,15 +72,17 @@ const startServer = () => {
   app.listen(PORT, () => console.log(`Gyaan AI Tutor is running at http://localhost:${PORT}`));
 };
 
-if (!MONGODB_URI) {
+if (process.env.VERCEL) {
+  if (MONGODB_URI) connectDatabase().catch(error => console.error('MongoDB connection failed.', error.message));
+} else if (!MONGODB_URI) {
   console.warn('MONGODB_URI not set. Starting app without database connection for static frontend access.');
   startServer();
 } else {
-  connectDatabase()
-    .then(() => startServer())
-    .catch((error) => {
-      console.warn('MongoDB connection failed; starting app without DB for static frontend access.', error.message);
-      startServer();
-    });
+  connectDatabase().then(startServer).catch(error => {
+    console.warn('MongoDB connection failed; starting app without DB for static frontend access.', error.message);
+    startServer();
+  });
 }
+
+module.exports = app;
 
