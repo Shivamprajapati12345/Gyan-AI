@@ -8,6 +8,7 @@ const chatRoutes = require('./routes/chatRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const quizAttemptRoutes = require('./routes/quizAttemptRoutes');
+const materialRoutes = require('./routes/materialRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -36,6 +37,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/quiz-attempts', quizAttemptRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/materials', materialRoutes);
 app.use('/api', (_req, res) => res.status(404).json({ message: 'API route not found.' }));
 
 const frontend = path.join(__dirname, '..', 'frontend');
@@ -45,13 +47,25 @@ const sendLogin = (_req, res) => res.sendFile(path.join(frontend, 'Login.Html'))
 const sendRegister = (_req, res) => res.sendFile(path.join(frontend, 'Register.Html'));
 const sendContact = (_req, res) => res.sendFile(path.join(frontend, 'Contact.Html'));
 const sendDashboard = (_req, res) => res.sendFile(path.join(frontend, 'Dashboard.Html'));
+const sendQuiz = (_req, res) => res.sendFile(path.join(frontend, 'Quiz.Html'));
+const sendTutor = (_req, res) => res.sendFile(path.join(frontend, 'AI Tutar.Html'));
+const sendMaterials = (_req, res) => res.sendFile(path.join(frontend, 'Study-Material.Html'));
+const sendUpload = (_req, res) => res.sendFile(path.join(frontend, 'Upload-Material.Html'));
 
-app.get(['/profile.html', '/Profile.Html', '/tutor.html', '/AI Tutor.html', '/dashboard.html', '/Dashboard.html', '/Dashboard.Html'], (_req, res) => res.redirect('/Dashboard.Html'));
+app.get(['/profile', '/profile/', '/profile.html', '/Profile.Html', '/dashboard.html', '/Dashboard.html', '/Dashboard.Html'], sendDashboard);
 app.get(['/login.html', '/Login.Html', '/login.htm'], sendLogin);
 app.get(['/register.html', '/Register.Html', '/register.htm'], sendRegister);
 app.get(['/contact.html', '/Contact.Html', '/contact.htm'], sendContact);
+app.get(['/dashboard', '/dashboard/'], sendDashboard);
+app.get(['/login', '/login/'], sendLogin);
+app.get(['/quiz', '/quiz/'], sendQuiz);
+app.get(['/ai-tutor', '/ai-tutor/'], sendTutor);
+app.get(['/study-material', '/study-materials', '/study-materials/'], sendMaterials);
+app.get(['/upload-material', '/upload-material/'], sendUpload);
 app.get(['/', '/index.html', '/index.htm', '/HomePage.html', '/HomePage.Html', '/homepage.html', '/HOMEPage.html', '/about.html', '/privacy.html', '/terms.html'], sendIndex);
-app.get(['/subjects.html', '/quiz.html'], (_req, res) => res.redirect('/AI%20Tutar.Html'));
+app.get(['/subjects.html'], (_req, res) => res.redirect('/Study-Material.Html'));
+app.get(['/quiz.html'], sendQuiz);
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static(frontend));
 app.use(errorHandler);
 
