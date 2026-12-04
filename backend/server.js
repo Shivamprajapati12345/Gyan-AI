@@ -25,7 +25,8 @@ app.use(cors({
       callback(null, true);
       return;
     }
-    callback(new Error('Not allowed by CORS'));
+    // Same-origin POSTs also send Origin and do not require CORS headers.
+    callback(null, false);
   },
   credentials: true,
 }));

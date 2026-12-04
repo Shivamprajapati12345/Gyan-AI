@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -12,7 +12,7 @@
 
     <!-- Navbar CSS -->
     <!-- Home CSS -->
-    <link rel="stylesheet" href="Home.css">
+    <link rel="stylesheet" href="index.css">
 
     <link rel="preconnect"
         href="https://fonts.gstatic.com"
@@ -39,7 +39,7 @@
 
             <!-- Logo -->
 
-            <a href="HomePage.Html" class="logo">
+            <a href="/" class="logo">
 
                 <div class="logo-icon">
                     ✦
@@ -61,12 +61,19 @@
 
             <div class="nav-links" id="navLinks">
 
-                <a href="HomePage.Html" class="active">
+                <a href="/" class="active">
                     Home
                 </a>
 
                 <a href="AI Tutar.Html">
                     AI Tutor
+                </a>
+                <a href="Study.Html">
+                    Timer
+                </a>
+
+                <a href="Quiz.Html">
+                    Quiz
                 </a>
 
 
@@ -316,28 +323,51 @@
                 </div>
 
 
+                <!-- AI Tutor visual -->
 
+                <div class="hero-visual">
 
-                    <!-- Floating Card -->
+                    <div class="ai-card">
 
-                    <div class="floating-card">
-
-                        <span>🌍</span>
-
-                        <div>
-
-                            <strong>
-                                Learn in your language
-                            </strong>
-
-                            <small>
-                                English • हिंदी • मराठी
-                            </small>
-
+                        <div class="ai-card-header">
+                            <div class="ai-avatar">🤖</div>
+                            <div>
+                                <strong>AI Tutor</strong>
+                                <span><i class="online-dot"></i> Online</span>
+                            </div>
+                            <span class="visual-menu">•••</span>
                         </div>
+
+                        <div class="chat-question">
+                            <div class="question-avatar">👋</div>
+                            <div>
+                                <small>Today</small>
+                                <p>What would you like to learn?</p>
+                            </div>
+                        </div>
+
+                        <div class="chat-answer">
+                            <div class="answer-top"><span>✦</span><strong>Personalized learning</strong></div>
+                            <p>Ask questions, practice topics and learn at your own pace.</p>
+                            <div class="answer-tags"><span>Explain a topic</span><span>Practice questions</span><span>Quiz time</span></div>
+                        </div>
+
+                        <div class="topic-preview">
+                            <strong>Explore topics</strong>
+                            <div><span>✣ Mathematics</span><span>🐍 Python</span><span>⚗ Science</span></div>
+                        </div>
+
+                        <div class="ai-input"><span>Ask your AI Tutor anything...</span><button type="button">🎙</button><button class="send-btn" type="button">↑</button></div>
 
                     </div>
 
+                    <div class="floating-card">
+                        <div class="progress-card-heading"><span>✦</span><strong>Learning Progress</strong></div>
+                        <div class="progress-score"><strong>72%</strong><small>Keep going!</small></div>
+                        <div class="progress-track"><span></span></div>
+                        <div class="progress-card-stats"><div><strong>12</strong><small>Topics learned</small></div><div><strong>35</strong><small>Questions solved</small></div></div>
+                        <small class="progress-card-footer">Practice • Learn • Improve</small>
+                    </div>
 
                 </div>
 
@@ -540,7 +570,7 @@
 
             <div class="footer-brand">
 
-                <a href="HomePage.Html"
+                <a href="/"
                     class="footer-logo">
 
                     <span>
@@ -580,7 +610,7 @@
                     Quick Links
                 </h3>
 
-                <a href="HomePage.Html">
+                <a href="/">
                     Home
                 </a>
 
@@ -802,5 +832,7 @@
 
 
 </body>
+<script src="common.js"></script>
 
 </html>
+
