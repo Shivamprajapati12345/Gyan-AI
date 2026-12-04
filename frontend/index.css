@@ -632,9 +632,16 @@ body {
     }
 
 
-    /* Hide right buttons */
-
     .nav-actions {
+        display: none;
+    }
+
+    .nav-actions:has(.login-btn) {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .nav-actions > :not(.login-btn) {
         display: none;
     }
 
