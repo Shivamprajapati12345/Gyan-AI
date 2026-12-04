@@ -490,7 +490,13 @@ body {
    MOBILE
 ===================================================== */
 
-@media (max-width: 760px) {
+@media (min-width: 951px) {
+    .nav-links .language-menu {
+        display: none;
+    }
+}
+
+@media (max-width: 950px) {
 
     .navbar {
         height: 70px;
@@ -512,6 +518,8 @@ body {
 
         width: 92%;
         max-width: 430px;
+        max-height: calc(100dvh - 90px);
+        overflow-y: auto;
 
         margin: 0;
 
@@ -633,16 +641,20 @@ body {
 
 
     .nav-actions {
-        display: none;
-    }
-
-    .nav-actions:has(.login-btn) {
-        display: flex;
         margin-left: auto;
     }
 
-    .nav-actions > :not(.login-btn) {
+    .nav-actions:has(.login-btn) > :not(.login-btn),
+    .nav-actions button.profile-btn {
         display: none;
+    }
+
+    .nav-actions a.profile-btn {
+        display: block;
+        max-width: 32vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
 

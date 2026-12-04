@@ -23,8 +23,16 @@ function logout() { localStorage.removeItem('token'); localStorage.removeItem('u
 document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelector('.nav-links');
   if (navLinks) {
-    const languageMenu = navLinks.querySelector('.language-menu');
-    if (languageMenu) languageMenu.remove();
+    const toggle = document.querySelector('.menu-toggle');
+    if (toggle) {
+      toggle.setAttribute('aria-label', 'Navigation menu');
+      toggle.setAttribute('aria-controls', navLinks.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => {
+        if (toggle.hasAttribute('data-menu-toggle')) navLinks.classList.toggle('show');
+        toggle.setAttribute('aria-expanded', String(navLinks.classList.contains('show')));
+      });
+    }
     navLinks.querySelectorAll('a').forEach(link => {
       if (/^\/dashboard(?:\/)?$/i.test(link.getAttribute('href') || '')) {
         link.remove();
@@ -47,6 +55,8 @@ document.addEventListener('DOMContentLoaded', () => {
       navLinks.closest('.nav-container')?.querySelectorAll('a[href="/login"], a[href="login.html"], a[href="Login.Html"]').forEach(link => link.remove());
     }
     const navActions = document.querySelector('.nav-actions');
+    const existingProfile = navActions?.querySelector('a.profile-btn');
+    if (existingProfile) existingProfile.href = '/profile';
     if (navActions && !navActions.querySelector('a[href="/profile"]')) {
       const profile = document.createElement('a');
       const user = JSON.parse(localStorage.getItem('user') || 'null');
@@ -66,7 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
   translatePage();
   const menu = document.querySelector('#languageMenu');
   const button = document.querySelector('#languageBtn');
-  if (button && menu) button.addEventListener('click', event => { event.stopPropagation(); menu.classList.toggle('open'); });
+  if (button && menu && document.querySelector('[data-menu-toggle]')) {
+    button.addEventListener('click', event => { event.stopPropagation(); menu.classList.toggle('open'); });
+  }
   document.querySelectorAll('[data-lang]').forEach(option => option.addEventListener('click', event => { event.preventDefault(); setLanguage(option.dataset.lang); menu?.classList.remove('open'); }));
   document.addEventListener('click', () => menu?.classList.remove('open'));
 });
