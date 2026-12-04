@@ -55,7 +55,7 @@ const sendUpload = (_req, res) => res.sendFile(path.join(frontend, 'Upload-Mater
 
 app.get(['/profile', '/profile/', '/profile.html', '/Profile.Html', '/dashboard.html', '/Dashboard.html', '/Dashboard.Html'], sendDashboard);
 app.get(['/login.html', '/Login.Html', '/login.htm'], sendLogin);
-app.get(['/register.html', '/Register.Html', '/register.htm'], sendRegister);
+app.get(['/register', '/register.html', '/Register.Html', '/register.htm'], sendRegister);
 app.get(['/contact.html', '/Contact.Html', '/contact.htm'], sendContact);
 app.get(['/dashboard', '/dashboard/'], sendDashboard);
 app.get(['/login', '/login/'], sendLogin);

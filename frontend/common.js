@@ -55,9 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
       navLinks.closest('.nav-container')?.querySelectorAll('a[href="/login"], a[href="login.html"], a[href="Login.Html"]').forEach(link => link.remove());
     }
     const navActions = document.querySelector('.nav-actions');
-    const existingProfile = navActions?.querySelector('a.profile-btn');
+    const existingProfile = navActions?.querySelector('a[href="profile.html" i]');
     if (existingProfile) existingProfile.href = '/profile';
-    if (navActions && !navActions.querySelector('a[href="/profile"]')) {
+    if (navActions && !navActions.querySelector('a[href="/profile"], a[href="/register"]')) {
       const profile = document.createElement('a');
       const user = JSON.parse(localStorage.getItem('user') || 'null');
       profile.href = '/profile';
